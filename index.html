@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<meta charset="UTF-8">
+<title>Calculadora</title>
+<div>
+  <h1>Nome: Pedro Henrique Ramos Dos Santos Lima</h1>
+  <h1>Data: Dia De Começo 19/10/25</h1>
+  <h1>Data: Dia Que Temindo 27/10/25</h1>
+  <h1>Feito no App Webcode</h1>
+  <h2>Calculadora</h2>
+</div>
+<style>
+  div {
+    color: whitesmoke;
+  }
+  .oupei {
+    background-color: black;
+    color: whitesmoke;
+  }
+  button {
+    width: 24%;
+    border-radius: 24px;
+    font-size: 3em;
+    color: white;
+  }
+  body{
+    background-color: black;
+  }
+  textarea {
+    border-radius: 20px;
+    font-size: 104px;
+    background-color: whitesmoke;
+  }
+  html {
+    border-color: royalblue;
+  }
+  .valiaveis {
+    background-color: dimgray;
+  }
+
+  .valiaveis:hover {
+    background-color: #7e7e7eff;
+  }
+  .operado {
+    background-color: royalblue;
+  }
+  .operado:hover {
+    background-color: steelblue;
+  }
+  .linqual {
+    background-color: darkgreen;
+  }
+  .linqual:hover {
+    background-color: olivedrab
+  }
+  .limpar:hover {
+    background-color: blue;
+  }
+  .limpar {
+    background-color: darkblue;
+  }
+</style>
+<textarea class="oupei" id="mostra" readonly></textarea><br>
+<div>
+  <button class="limpar" onclick="limpar()">AC</button>
+  <button class="limpar" onclick="apagar()">del</button>
+  <button class="operado" onclick="num('(')">(</button>
+  <button class="operado" onclick="num(')')">)</button><br>
+  <button class="valiaveis" onclick="num('7')">7</button>
+  <button class="valiaveis" onclick="num('8')">8</button>
+  <button class="valiaveis" onclick="num('9')">9</button>
+  <button class="operado" onclick="num('/')">÷</button><br>
+  <button class="valiaveis" onclick="num('4')">4</button>
+  <button class="valiaveis" onclick="num('5')">5</button>
+  <button class="valiaveis" onclick="num('6')">6</button>
+  <button class="operado" onclick="num('*')">x</button><br>
+  <button class="valiaveis" onclick="num('1')">1</button>
+  <button class="valiaveis" onclick="num('2')">2</button>
+  <button class="valiaveis" onclick="num('3')">3</button>
+  <button class="operado" onclick="num('+')">+</button><br>
+  <button class="valiaveis" onclick="num('0')">0</button>
+  <button class="valiaveis" onclick="num('.')">,</button>
+  <button class="linqual" onclick="resultado()">=</button>
+  <button class="operado" onclick="num('-')">-</button><br>
+  <button class="operado" onclick="raiz()">√</button>
+</div>
+<script>
+  function num(valor) {
+    document.getElementById("mostra").value += valor;
+    return valor;
+  }
+  function resultado() {
+    let tela = document.getElementById("mostra");
+    try {
+    // Troca % por *0.01 (25% vira 25*0.01)
+      let expressao = tela.value.replace(/%/g, "*0.01");
+    // Agora calcula certinho
+      tela.value = eval(expressao);
+    } catch {
+      tela.value = "Você digitou algo errado";
+    }
+  }
+  function limpar() {
+    document.getElementById("mostra").value = '';
+  }
+  function apagar() {
+    const tela = document.getElementById('mostra');
+    tela.value = tela.value.slice(0, -1);
+  }
+  function mernos() {
+    document.getElementById("mostra").value -= 1;
+  }
+  function raiz() {
+    const tela = document.getElementById('mostra');
+    try {
+      let valor = parseFloat(tela.value);
+      if(isNaN(valor)) {
+        tela.value = "2"
+      } else {
+        tela.value = Math.sqrt(tela.value);
+      }
+    } catch {
+      tela.value = "Erro"
+    }
+  }
+</script>
